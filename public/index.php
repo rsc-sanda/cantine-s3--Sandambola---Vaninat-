@@ -5,6 +5,7 @@ declare(strict_types=1);
 require __DIR__ . '/../vendor/autoload.php';
 
 use App\Database;
+use App\Validation;
 
 Flight::set('flight.views.path', __DIR__ . '/../views');
 
@@ -34,6 +35,21 @@ Flight::route('POST /reserver', function () {
     $dateDebut = (string) ($donnees['date_debut'] ?? '');
     $dateFin = (string) ($donnees['date_fin'] ?? '');
     $dateJour = (string) ($donnees['date_jour'] ?? '');
+
+    $erreur = Validation::saisies($pdo, $client, $menu, $couverts)
+        ?? Validation::dates($dateDebut, $dateFin);
+
+    if ($erreur !== null) {
+        Flight::render('accueil', [
+            'reservations' => $pdo->query('SELECT * FROM reservations ORDER BY date_debut, id')->fetchAll(),
+            'menus' => $pdo->query('SELECT code, libelle, prix FROM menus ORDER BY prix')->fetchAll(),
+            'message' => $erreur,
+            'type' => 'erreur',
+            'saisie' => $donnees,
+            'dateJour' => $dateJour,
+        ]);
+        return;
+    }
 
     $stmt = $pdo->prepare(
         'INSERT INTO reservations (client, menu, couverts, date_debut, date_fin, montant, statut, date_reservation)
