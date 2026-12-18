@@ -88,9 +88,9 @@ Cherchez une méthode avec `intdiv` ou avec `%` (le reste de la division), puis 
 
 ### Niveau 1
 
-1. 
-2. 
-3. 
+1. Les contrôles du navigateur se contournent facilement (on peut envoyer le formulaire sans passer par la page). Le serveur doit donc toujours vérifier lui-même. Ici, les champs sont en texte libre : seul notre code PHP contrôle les saisies.
+2. Elle est appliquée dans la requête SQL de R4, avec `statut = 'confirmee'`. Si on l'oubliait, Mme Hanta verrait des refus « complet » alors qu'il reste des places libérées par les annulations.
+3. Avec un ordre fixe, une même saisie donne toujours le même message d'erreur. Exemple : un nom vide et la date `2026-02-30` violent R1 et R2. Seul « R1 : ... » s'affiche, car R1 est vérifiée avant R2.
 
 ### Niveau 2
 
