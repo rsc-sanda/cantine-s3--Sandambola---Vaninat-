@@ -14,6 +14,7 @@
 | ----- | ----------------------------------------------- | -------------- | ------------------------------- | ------------------------------------------------------------------ |
 | 18dec | Relecture de T1 de Sanda (route de réservation) | b17c49c        | Page d'accueil affichée         | Lecture du premier commit « Projet de départ » en ligne avec Sanda |
 | 18dec | relecture                                       | c5a23ed        | Validation du T2                | verification dans le base du doner                                 |
+|       |                                                 |                |                                 |                                                                    |
 
 
 
