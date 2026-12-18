@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 require __DIR__ . '/../vendor/autoload.php';
 
+use App\Annulation;
 use App\Database;
+use App\Disponibilite;
 use App\Tarif;
 use App\Validation;
 
@@ -38,7 +40,9 @@ Flight::route('POST /reserver', function () {
     $dateJour = (string) ($donnees['date_jour'] ?? '');
 
     $erreur = Validation::saisies($pdo, $client, $menu, $couverts)
-        ?? Validation::dates($dateDebut, $dateFin);
+        ?? Validation::dates($dateDebut, $dateFin)
+        ?? Disponibilite::delai($dateJour, $dateDebut)
+        ?? Disponibilite::disponibilite($pdo, $dateDebut, $dateFin, (int) $couverts);
 
     if ($erreur !== null) {
         Flight::render('accueil', [
@@ -74,6 +78,23 @@ Flight::route('POST /reserver', function () {
         'menus' => $pdo->query('SELECT code, libelle, prix FROM menus ORDER BY prix')->fetchAll(),
         'message' => 'Réservation n° ' . $id . ' enregistrée pour ' . $client . '. Montant : ' . number_format($montant, 0, '', ' ') . ' Ar.',
         'type' => 'succes',
+        'saisie' => [],
+        'dateJour' => $dateJour,
+    ]);
+});
+
+Flight::route('POST /annuler/@id', function (string $id) {
+    $pdo = Database::connexion();
+    $donnees = Flight::request()->data->getData();
+    $dateJour = (string) ($donnees['date_jour'] ?? '');
+
+    $resultat = Annulation::annuler($pdo, $id, $dateJour);
+
+    Flight::render('accueil', [
+        'reservations' => $pdo->query('SELECT * FROM reservations ORDER BY date_debut, id')->fetchAll(),
+        'menus' => $pdo->query('SELECT code, libelle, prix FROM menus ORDER BY prix')->fetchAll(),
+        'message' => $resultat['message'],
+        'type' => $resultat['type'],
         'saisie' => [],
         'dateJour' => $dateJour,
     ]);

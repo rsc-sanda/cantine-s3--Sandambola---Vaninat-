@@ -47,7 +47,7 @@ final class Validation
             return 'R2 : la durée ne peut pas dépasser 5 jours.';
         }
 
-        return Disponibilite::verifier($dateDebut, $dateFin);
+        return null;
     }
 
     private static function lireDate(string $texte): ?DateTime

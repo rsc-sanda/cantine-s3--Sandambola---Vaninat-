@@ -80,7 +80,13 @@ Cherchez une méthode avec `intdiv` ou avec `%` (le reste de la division), puis 
 
 ## Nos décisions
 
-(Écrivez ici les choix du binôme : où se trouve chaque règle, pourquoi, les difficultés.)
+- R1 et R2 : `src/Validation.php`.
+- R3 et R4 : `src/Disponibilite.php`. R4 compte seulement les réservations `confirmee`.
+- R5, R6, R7 : `src/Tarif.php`, une seule fonction, tout en entiers (`intdiv`).
+- R8 : `src/Annulation.php`, appelée par la route `POST /annuler/@id`.
+- Les routes sont dans `public/index.php`. L'ordre des contrôles est R1, R2, R3, R4.
+- Un fichier par règle pour éviter les conflits Git entre A et B.
+- Difficulté : R3 et R4 n'étaient pas appelées par la route et un appel visait une méthode inexistante. Trouvé avec les scripts `bin/test-niveau1.sh` et `bin/test-niveau2.sh`, qui rejouent les jeux d'essai.
 
 ---
 
@@ -94,6 +100,6 @@ Cherchez une méthode avec `intdiv` ou avec `%` (le reste de la division), puis 
 
 ### Niveau 2
 
-1. 
-2. 
-3. 
+1. Les nombres à virgule ne sont pas exacts en machine : `0.1 + 0.2 == 0.3` donne `false` en PHP (le résultat est 0.30000000000000004). Avec des entiers en Ariary, les calculs sont exacts.
+2. Pour garder l'historique. Avec une suppression, on perdrait par exemple la `date_annulation` et le `remboursement` (et la trace du client et du montant d'origine).
+3. Avec une date du jour en paramètre, les tests donnent toujours le même résultat, quel que soit le jour où on les lance. On peut aussi tester les limites (début dans 2 jours, 7 jours avant) sans attendre.
