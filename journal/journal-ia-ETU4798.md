@@ -15,6 +15,7 @@ Une ligne par demande.
 | --- | ----- | ------ | --------------------------------------------- | ----------------------------------------------------------------------------------------------------- | -------------------- | -------------- |
 | 1   | 18dec | Gemini | Comment faire pour la lecture du formulaire?? | la route lit `client` (espaces retirés), `menu`, `couverts`, `date_debut`, `date_fin` et `date_jour`. | verification du POST | b17c49c        |
 | 2   | 18dc  | Gemini |                                               | corrige le  requete dusql                                                                             | sql                  | c5a23ed        |
+| 3   | 18dec | GEMINI | corrige l annulation                          |                                                                                                       |                      |                |
 |     |       |        |                                               |                                                                                                       |                      |                |
 
 ## Bilan personnel

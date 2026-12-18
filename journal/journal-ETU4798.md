@@ -16,7 +16,7 @@ Une ligne par tâche (ou par correction importante).
 | ----- | ------- | -------------- | ----------------------------------- | ------------------------------------------- |
 | 18dec | Etape 0 | 4f75d46        | GIT operationell                    | nice                                        |
 | 18dec | T1      | b17c49         | NOTIF du message enregister apparus | Bien ajouter et enregister pour le register |
-|       |         |                |                                     |                                             |
+| 18dec | T6      |                | TEST T8 APPROVER                    | NICE                                        |
 
 ## Difficultés rencontrées
 
