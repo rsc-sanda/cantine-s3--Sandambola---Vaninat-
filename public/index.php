@@ -6,7 +6,6 @@ require __DIR__ . '/../vendor/autoload.php';
 
 use App\Annulation;
 use App\Database;
-use App\Disponibilite;
 use App\Tarif;
 use App\Validation;
 
@@ -40,9 +39,7 @@ Flight::route('POST /reserver', function () {
     $dateJour = (string) ($donnees['date_jour'] ?? '');
 
     $erreur = Validation::saisies($pdo, $client, $menu, $couverts)
-        ?? Validation::dates($dateDebut, $dateFin)
-        ?? Disponibilite::delai($dateJour, $dateDebut)
-        ?? Disponibilite::disponibilite($pdo, $dateDebut, $dateFin, (int) $couverts);
+        ?? Validation::dates($dateDebut, $dateFin);
 
     if ($erreur !== null) {
         Flight::render('accueil', [
