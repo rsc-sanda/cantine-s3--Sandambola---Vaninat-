@@ -2,12 +2,12 @@
 
 ## Le binôme
 
-| | Nom et prénom | Numéro d'étudiant | Identifiant GitHub ou GitLab |
-|---|---|---|---|
-| Étudiant A | | ETU | |
-| Étudiant B | | ETU | |
+|            | Nom et prénom                        | Numéro d'étudiant | Identifiant GitHub ou GitLab |
+| ---------- | ------------------------------------ | ----------------- | ---------------------------- |
+| Étudiant A | RANAIVOARISOA Sandambola Christian   | ETU004798         | rsc-sanda                    |
+| Étudiant B | RAMAROLAHINIRINA Emma Vaninat Julien | ETU004654         | Vanj31029                    |
 
-Adresse du dépôt public : 
+Adresse du dépôt public :  https://github.com/rsc-sanda/cantine-s3--Sandambola---Vaninat-
 
 ---
 
